@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.patest.playpause"
+    android:versionCode="23"
+    android:versionName="2.19">
+
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29" />
+
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+
+    <application
+        android:label="媒体播停"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
+
+        <!-- 主图标：无界面，点一下按设置执行；连点 7 下进设置 -->
+        <activity
+            android:name="com.patest.playpause.Main"
+            android:exported="true"
+            android:label="媒体播停"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity="com.patest.playpause"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 设置界面本体（有界面）。独立 taskAffinity：否则按 HOME 后设置页只是退到后台，
+             再点主图标时会被重新顶到前台，看起来像"点图标进了设置"。 -->
+        <activity
+            android:name="com.patest.playpause.Settings"
+            android:exported="true"
+            android:label="媒体播停设置"
+            android:launchMode="singleTop"
+            android:taskAffinity="com.patest.playpause.settings"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.NoActionBar">
+        </activity>
+
+        <!-- 使用说明：设置页右上角「?」进入，跟设置页同任务，返回即回设置 -->
+        <activity
+            android:name="com.patest.playpause.Help"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:taskAffinity="com.patest.playpause.settings"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.NoActionBar">
+        </activity>
+
+        <!-- 桌面添加成功的回执（requestPinShortcut 的回调广播） -->
+        <receiver
+            android:name="com.patest.playpause.PinResult"
+            android:exported="false">
+        </receiver>
+
+        <!-- 失败提示层：半透明贴底横幅，只有执行失败才弹，约 5 秒自动消失 -->
+        <activity
+            android:name="com.patest.playpause.Tip"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:taskAffinity="com.patest.playpause.tip"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+        </activity>
+
+        <!-- 空的通知监听服务，只为拿到「通知使用权」，从而读取活跃媒体会话 -->
+        <service
+            android:name="com.patest.playpause.NL"
+            android:exported="true"
+            android:label="媒体播停"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

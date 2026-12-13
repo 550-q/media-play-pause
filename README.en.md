@@ -4,7 +4,7 @@
 
 A tiny one-tap **play/pause** utility for Android head units and launchers. There is a single icon on your desktop; tapping it toggles the currently playing track without opening any UI.
 
-It targets one specific situation: **on some third-party head units, the key-learning / steering-wheel-mapping settings only offer actions like "launch an app", "go home", "volume up/down", "previous/next track" or "mute" — but no "play/pause".** Point that action at this app. Pressing the wheel button launches it, it toggles playback within milliseconds and exits immediately, so it feels like a native media key.
+It targets one specific situation: **on some third-party (aftermarket) head units, the key-learning / steering-wheel-mapping settings offer actions like "volume up/down", "previous/next track", "mute" or "launch an app" and so on — but no "play/pause".** Point that action at this app. Pressing the wheel button launches it, it toggles playback within milliseconds and exits immediately, so it feels like a native media key.
 
 - Package: `com.patest.playpause`
 - Version: 2.19 (versionCode 23)

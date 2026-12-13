@@ -4,7 +4,7 @@
 
 A tiny one-tap **play/pause** utility for Android head units and launchers. There is a single icon on your desktop; tapping it toggles the currently playing track without opening any UI.
 
-It targets one specific situation: **on some third-party (aftermarket) head units, the key-learning / steering-wheel-mapping settings offer actions like "volume up/down", "previous/next track", "mute" or "launch an app" and so on — but no "play/pause".** Point that action at this app. Pressing the wheel button launches it, it toggles playback within milliseconds and exits immediately, so it feels like a native media key.
+It targets one specific situation: **on some aftermarket (non-OEM) head units, the key-learning / steering-wheel-mapping settings offer actions like "volume up/down", "previous/next track", "mute" or "launch an app" and so on — but no "play/pause".** Point that action at this app. Pressing the wheel button launches it, it toggles playback within milliseconds and exits immediately, so it feels like a native media key.
 
 - Package: `com.patest.playpause`
 - Version: 2.19 (versionCode 23)
@@ -15,6 +15,14 @@ It targets one specific situation: **on some third-party (aftermarket) head unit
 <p align="center">
   <img src="docs/screenshots/settings-top.png" width="300" alt="Settings: first-run checklist and 7-tap hint">
 </p>
+
+---
+
+## The problem it solves
+
+The core case is simple: **on some third-party head units the steering-wheel buttons cannot control playback directly.** Not every unit is like this — it shows up on a portion of third-party models.
+
+On some third-party **aftermarket (non-OEM)** head units, the key-learning / steering-wheel-mapping settings offer actions like "volume up/down", "previous/next track", "mute", "answer/end call" or "launch an app", but no "play/pause" media action. The steering-wheel play button is then dead weight, and you have to open the player UI to pause.
 
 ---
 
